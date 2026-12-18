@@ -1,4 +1,5 @@
-module.exports = (sequelize, Sequelize) => {
+//module.exports = 
+export default (sequelize, Sequelize) => {
   const User = sequelize.define("User", {
     user_id: {
       type: Sequelize.INTEGER,

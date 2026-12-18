@@ -1,4 +1,5 @@
-module.exports.databaseOptions = {
+//module.exports.
+export const databaseOptions = {
   "host": 'localhost',
   "user": 'root',
   "password": '',

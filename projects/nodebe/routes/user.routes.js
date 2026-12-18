@@ -1,8 +1,14 @@
-const { authJwt } = require("../middleware");
-const controller = require("../controllers/user.controller");
-const config = require("../config/auth.config");
+//const { authJwt } = require("../middleware");
+//import middleware from "../middleware/index.js";
+import { authJwt } from "../middleware/index.js";
 
-module.exports = function(app) {
+//const { authJwt } = middleware;
+
+const controller = await import("../controllers/user.controller.js");
+const { default: config } = await import("../config/auth.config.js");
+
+//module.exports = 
+export default function(app) {
   app.use(function(req, res, next) {
     res.header(
       "Access-Control-Allow-Headers",

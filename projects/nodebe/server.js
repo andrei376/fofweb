@@ -36,11 +36,14 @@ import authRoutes from './routes/auth.routes.js';
 
 authRoutes(app);
 
-require('./routes/user.routes')(app);
+//require('./routes/user.routes')(app);
+import userRoutes from "./routes/user.routes.js";
+
+userRoutes(app);
 
 
 //const db = require("./models");
-const db = await import("./models");
+const { default: db } = await import("./models/index.js");
 
 db.sequelize.sync({force: false, alter: false});
 

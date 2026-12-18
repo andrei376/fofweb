@@ -1,14 +1,15 @@
 //const db = require("../models");
-const db = await import("../models/index.js");
-const config = require("../config/auth.config");
+const { default: db } = await import("../models/index.js");
+const { default: config } = await import("../config/auth.config.js");
 const User = db.user;
 
 const Op = db.Sequelize.Op;
 
-let jwt = require("jsonwebtoken");
-const {Md5} = require("ts-md5");
+let { default: jwt } = await import("jsonwebtoken");
+//const {Md5} = require("ts-md5");
+import { Md5 } from "ts-md5";
 
-exports.signin = (req, res) => {
+export const signin = (req, res) => {
   User.findOne({
     where: {
       user_name: req.body.username

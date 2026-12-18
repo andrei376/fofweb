@@ -1,6 +1,6 @@
 // const controller = require("../controllers/auth.controller");
 const controller = await import("../controllers/auth.controller.js");
-const config = require("../config/auth.config");
+const config = await import("../config/auth.config.js");
 
 //module.exports = 
 export default function(app) {

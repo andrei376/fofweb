@@ -1,4 +1,5 @@
-module.exports = {
+//module.exports = 
+export default {
   HOST: 'localhost',
   HOST2: 'host.docker.internal',
   USER: 'fofgit',

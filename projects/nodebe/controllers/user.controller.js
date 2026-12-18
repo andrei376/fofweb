@@ -1,14 +1,18 @@
-const db = require("../models");
+//const db = require("../models");
+const { default: db } = await import("../models/index.js");
 
-exports.allAccess = (req, res) => {
+//exports.
+export const allAccess = (req, res) => {
   res.status(200).send("Public Content.");
 };
 
-exports.userBoard = (req, res) => {
+//exports.
+export const userBoard = (req, res) => {
   res.status(200).send("User Content.");
 };
 
-exports.getFeeds = async (req, res) => {
+//exports.
+export const getFeeds = async (req, res) => {
   // let prefs = await db.fof_db_prefs_get(req.userId);
 
   // let $order = prefs['feed_order'];
@@ -27,14 +31,16 @@ exports.getFeeds = async (req, res) => {
   res.status(200).send(result);
 };
 
-exports.getTagsTable = async (req, res) => {
+//exports.
+export const getTagsTable = async (req, res) => {
   let result = await db.fof_sidebar_tags_default(req.userId);
 
   // console.log('getTagsTable result=', result);
   res.status(200).send(result);
 };
 
-exports.getItemCount = async (req, res) => {
+//exports.
+export const getItemCount = async (req, res) => {
   let feed = req.body.feed;
   let what = req.body.what;
 
@@ -47,7 +53,7 @@ exports.getItemCount = async (req, res) => {
   res.status(200).send(result);
 };
 
-exports.markRead = async (req, res) => {
+export const markRead = async (req, res) => {
   let id = req.body.id;
 
   let result = await db.fof_db_mark_read(
@@ -58,7 +64,7 @@ exports.markRead = async (req, res) => {
   res.status(200).send(result);
 };
 
-exports.delTag = async (req, res) => {
+export const delTag = async (req, res) => {
   let tag = req.body.tag;
 
   let result = await db.fof_untag(
@@ -69,7 +75,7 @@ exports.delTag = async (req, res) => {
   res.status(200).send(result);
 };
 
-exports.getFeedName = async (req, res) => {
+export const getFeedName = async (req, res) => {
   let id = req.body.id;
 
   let result = await db.fof_db_subscription_feed_get(
@@ -80,7 +86,7 @@ exports.getFeedName = async (req, res) => {
   res.status(200).send(result);
 };
 
-exports.toggleFav = async (req, res) => {
+export const toggleFav = async (req, res) => {
   let id = req.body.id;
   let remove = req.body.remove;
 
@@ -94,7 +100,7 @@ exports.toggleFav = async (req, res) => {
   res.status(200).send(result);
 };
 
-exports.getItems = async (req, res) => {
+export const getItems = async (req, res) => {
   let feed = req.body.feed;
   let what = req.body.what;
   let when = req.body.when;

@@ -1,7 +1,7 @@
-const jwt = require("jsonwebtoken");
-const config = require("../config/auth.config.js");
+const jwt = import("jsonwebtoken");
+const config = import("../config/auth.config.js");
 
-verifyToken = (req, res, next) => {
+export const verifyToken = (req, res, next) => {
   let token = req.headers[config.TOKEN_HEADER_KEY];
 
   if (!token) {
@@ -37,4 +37,5 @@ const authJwt = {
   verifyToken: verifyToken
 };
 
-module.exports = authJwt;
+//module.exports = authJwt;
+export default authJwt;

@@ -32,7 +32,6 @@ const sequelize = new Sequelize(
     logging: false,                        // Disables logging
     host: config.HOST,
     dialect: config.dialect,
-    operatorsAliases: false,
 
     pool: {
       max: config.pool.max,
@@ -1069,4 +1068,5 @@ db.fof_sidebar_tags_default = async function($user_id) {
     tagsjson: $json
   };
 };
-module.exports = db;
+//module.exports = db;
+export default db;
