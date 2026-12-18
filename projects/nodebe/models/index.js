@@ -70,8 +70,15 @@ db.sequelize = sequelize;
 
 
 
-db.user = require("../models/user.model.js")(sequelize, Sequelize);
-db.tag = require("../models/tag.model.js")(sequelize, Sequelize);
+//db.user = require("../models/user.model.js")(sequelize, Sequelize);
+import userModel from "../models/user.model.js";
+
+db.user = userModel(sequelize, Sequelize);
+
+//db.tag = require("../models/tag.model.js")(sequelize, Sequelize);
+import tagModel from "../models/tag.model.js";
+
+db.tag = tagModel(sequelize, Sequelize);
 
 db.fof_db_prefs_get = async function(userid) {
   let prefs = await db.user.findByPk(userid);
