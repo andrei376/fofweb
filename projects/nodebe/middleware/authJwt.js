@@ -1,5 +1,8 @@
-const jwt = import("jsonwebtoken");
-const config = import("../config/auth.config.js");
+//const jwt = import("jsonwebtoken");
+import jwt from "jsonwebtoken";
+
+//const config = import("../config/auth.config.js");
+import config from "../config/auth.config.js";
 
 export const verifyToken = (req, res, next) => {
   let token = req.headers[config.TOKEN_HEADER_KEY];
@@ -33,9 +36,10 @@ export const verifyToken = (req, res, next) => {
   });
 };
 
-const authJwt = {
-  verifyToken: verifyToken
-};
+// const authJwt = {
+//   verifyToken: verifyToken
+// };
+const authJwt = { verifyToken };
 
 //module.exports = authJwt;
 export default authJwt;
