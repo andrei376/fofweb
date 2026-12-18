@@ -50,7 +50,8 @@ import { intval } from "locutus/php/var/intval";
 
 
 const { default: Sequelize } = await import("sequelize");
-const { QueryTypes } = import('sequelize');
+//const { QueryTypes } = import('sequelize');
+import { QueryTypes } from "sequelize";
 
 //const { html_entity_decode } = import("locutus/php/strings/html_entity_decode");
 import { html_entity_decode } from "locutus/php/strings/html_entity_decode";
