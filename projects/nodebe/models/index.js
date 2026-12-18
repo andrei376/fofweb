@@ -1,26 +1,60 @@
 //const config = require("../config/db.config.js");
 const { default: config } = await import("../config/db.config.js");
-const PHPUnserialize = import('php-unserialize');
-const { empty } = import('locutus/php/var/empty');
-const { implode } = import('locutus/php/strings/implode');
-const { usort } = import('locutus/php/array/usort');
-const { strtolower } = import('locutus/php/strings/strtolower');
-const { isset } = import('locutus/php/var/isset');
-const { htmlentities } = import('locutus/php/strings/htmlentities');
-const { json_encode } = import('locutus/php/json/json_encode');
-const { in_array } = import('locutus/php/array/in_array');
-const { explode } = import('locutus/php/strings/explode');
-const { is_numeric } = import('locutus/php/var/is_numeric');
-const { strtoupper } = import('locutus/php/strings/strtoupper');
-const { is_array } = import('locutus/php/var/is_array');
-const { substr } = import('locutus/php/strings/substr');
-const { time } = import('locutus/php/datetime/time');
-const { intval } = import("locutus/php/var/intval");
+//const PHPUnserialize = import('php-unserialize');
+import PHPUnserialize from "php-unserialize";
+
+//const { empty } = import('locutus/php/var/empty');
+import { empty } from "locutus/php/var/empty";
+
+//const { implode } = import('locutus/php/strings/implode');
+import { implode } from "locutus/php/strings/implode";
+
+//const { usort } = import('locutus/php/array/usort');
+import { usort } from "locutus/php/array/usort";
+
+//const { strtolower } = import('locutus/php/strings/strtolower');
+import { strtolower } from "locutus/php/strings/strtolower";
+
+//const { isset } = import('locutus/php/var/isset');
+import { isset } from "locutus/php/var/isset";
+
+//const { htmlentities } = import('locutus/php/strings/htmlentities');
+import { htmlentities } from "locutus/php/strings/htmlentities";
+
+//const { json_encode } = import('locutus/php/json/json_encode');
+import { json_encode } from "locutus/php/json/json_encode";
+
+//const { in_array } = import('locutus/php/array/in_array');
+import { in_array } from "locutus/php/array/in_array";
+
+//const { explode } = import('locutus/php/strings/explode');
+import { explode } from "locutus/php/strings/explode";
+
+//const { is_numeric } = import('locutus/php/var/is_numeric');
+import { is_numeric } from "locutus/php/var/is_numeric";
+
+//const { strtoupper } = import('locutus/php/strings/strtoupper');
+import { strtoupper } from "locutus/php/strings/strtoupper";
+
+//const { is_array } = import('locutus/php/var/is_array');
+import { is_array } from "locutus/php/var/is_array";
+
+//const { substr } = import('locutus/php/strings/substr');
+import { substr } from "locutus/php/strings/substr";
+
+//const { time } = import('locutus/php/datetime/time');
+import { time } from "locutus/php/datetime/time";
+
+//const { intval } = import("locutus/php/var/intval");
+import { intval } from "locutus/php/var/intval";
 
 
 const { default: Sequelize } = await import("sequelize");
 const { QueryTypes } = import('sequelize');
-const { html_entity_decode } = import("locutus/php/strings/html_entity_decode");
+
+//const { html_entity_decode } = import("locutus/php/strings/html_entity_decode");
+import { html_entity_decode } from "locutus/php/strings/html_entity_decode";
+
 //const htmlspecialchars_decode = import("locutus/php/strings/htmlspecialchars_decode");
 //import htmlspecialchars_decode from 'locutus/php/strings/htmlspecialchars_decode'; // Or a similar path
 
