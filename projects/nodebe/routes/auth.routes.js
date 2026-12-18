@@ -1,7 +1,9 @@
-const controller = require("../controllers/auth.controller");
+// const controller = require("../controllers/auth.controller");
+const controller = await import("../controllers/auth.controller.js");
 const config = require("../config/auth.config");
 
-module.exports = function(app) {
+//module.exports = 
+export default function(app) {
   app.use(function(req, res, next) {
     res.header(
       "Access-Control-Allow-Headers",

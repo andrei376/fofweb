@@ -1,4 +1,5 @@
-const db = require("../models");
+//const db = require("../models");
+const db = await import("../models/index.js");
 const config = require("../config/auth.config");
 const User = db.user;
 

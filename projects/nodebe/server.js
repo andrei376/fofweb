@@ -1,11 +1,13 @@
-const express = require('express');
-const bodyParser    = require('body-parser');
-const cors          = require('cors');
+//const express = import('express');
+const { default: express } = await import('express');
+const { default: bodyParser }    = await import('body-parser');
+const { default: cors } = await import('cors');
 
 const app = express();
 const port = 3080;
 
-let RateLimit = require('express-rate-limit');
+//let RateLimit = import('express-rate-limit');
+let { default: RateLimit } = await import('express-rate-limit');
 let limiter = RateLimit({
   windowMs: 1*60*1000, // 1 minute
   max: 400
@@ -16,6 +18,7 @@ let corsOptions = {
 };
 
 // apply rate limiter to all requests
+app.set('trust proxy', 1);
 app.use(limiter);
 app.use(cors(corsOptions));
 // app.options('*', cors());
@@ -28,11 +31,16 @@ app.get('/', (req,res) => {
 });
 
 // routes
-require('./routes/auth.routes')(app);
+//require('./routes/auth.routes')(app);
+import authRoutes from './routes/auth.routes.js';
+
+authRoutes(app);
+
 require('./routes/user.routes')(app);
 
 
-const db = require("./models");
+//const db = require("./models");
+const db = await import("./models");
 
 db.sequelize.sync({force: false, alter: false});
 
